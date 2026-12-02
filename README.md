@@ -53,6 +53,12 @@ Everything else (the editor, the cards, the add-on) is Tessera's, unchanged.
 
 ## Install
 
+[![Add this repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FMarciinG%2FTessera-Screen---Guition-JC1060F570C-ESP32-S31-7-1024-600-)
+
+The button adds this repository (not the official Tessera one). In the App store the app is then listed under
+**Tessera (fork with the Guition JC1060F570C)** as **Tessera Screen Manager (dev)**. The official app is called
+Tessera Screen Manager and sits under its own repository: install this one, not that one.
+
 1. In Home Assistant, open Settings, Apps (Add-ons), App store, the menu at the top right, Repositories, and add:
 
    ```

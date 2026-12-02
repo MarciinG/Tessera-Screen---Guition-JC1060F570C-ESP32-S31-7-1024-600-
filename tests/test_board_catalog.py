@@ -105,8 +105,11 @@ class Catalog(unittest.TestCase):
         self.assertNotIn('reterminalsticky', older)
         # Every ESP32-P4 board asks for 2026.9.1, the first ESPHome whose display driver starts a chip of revision 3
         # (docs/CHIP_REVISIONS.md, tests/test_p4_core.py): the ESPHome before it is offered none of them.
+        # The Guition JC1060F570C asks for the same version for another reason: its ESP32-S31's panel and backlight
+        # drivers came with it (packages/hardware/esp32s31-rgb.yaml).
         p4 = [board for board in profiles.CATALOG if SHAPES[board]['esphome'] == '2026.9.1']
-        self.assertEqual(len(p4), 14)
+        self.assertEqual(len(p4), 15)
+        self.assertEqual(sum(SHAPES[board]['chip'] == 'ESP32-P4' for board in p4), 14)
         self.assertFalse(set(p4) & set(firmware_module.offered('2026.9.0')))
         # The paper boards: the reTerminal Sticky, and the reTerminal E1001 whose paper glass needs the same driver.
         self.assertEqual([board for board in profiles.CATALOG if board not in older], ['reterminalsticky', 'reterminale1001'])

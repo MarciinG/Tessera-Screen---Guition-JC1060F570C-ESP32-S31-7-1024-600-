@@ -1,6 +1,7 @@
 ## Unreleased
 
 - **The reTerminal Sticky is stable and recommended.** Seeed's 3.97-inch e-paper screen (the SSD1677 panel) joins the recommended boards at the top of New screen.
+- **A new board: the Guition JC1060F570C (experimental).** The 7-inch 1024 × 600 Guition on the ESP32-S31 (sold as JC1060F570C_I_W_Y) is in New screen, with four by four tiles lying down, touch, a dimmable backlight and camera stills. It is the first board on the ESP32-S31: its firmware builds with ESP-IDF 6.1, so its first build takes longer while that is downloaded. Its speaker, microphones, Ethernet and microSD slot are not used yet, and it has not been tried on the hardware: say how it goes.
 
 ## 0.4.112 (firmware 0.71.0)
 

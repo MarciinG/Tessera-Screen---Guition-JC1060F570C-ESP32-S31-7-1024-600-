@@ -1,0 +1,39 @@
+# ESP Screens - an ESP32-S31 with octal PSRAM that drives an RGB panel, for a board file that includes this one.
+#
+# The chip, its memory and the ESP-IDF it needs. The board file adds its flash size (`esp32: flash_size:`) and
+# everything else it has. The first board on it is the Guition JC1060F570C (packages/boards/guition-jc1060f570c.yaml);
+# the next ESP32-S31 board with an RGB panel (the Waveshare ESP32-S31-Touch-LCD-4.3C, the VIEWE UES31S043) includes it
+# too instead of copying it.
+#
+# The ESP32-S31 is a dual-core RISC-V chip at 320 MHz with its own Wi-Fi 6 and Bluetooth, octal PSRAM and the LCD
+# peripheral of the ESP32-S3 (an RGB panel of up to 16 data lines). ESPHome builds for it from 2026.9.1 on with
+# `mipi_rgb` and `ledc` (2026.7.0 knew the chip but neither of the two), and only on ESP-IDF 6.1: ESPHome's recommended
+# ESP-IDF (5.5.x, hardware/esp-idf.yaml) has no ESP32-S31 at all, so the version is stated here, and ESPHome logs
+# "The selected framework version is not the recommended one" for it, which is expected.
+packages:
+  build: !include esp-idf.yaml
+
+esphome:
+  # The first ESPHome whose `mipi_rgb` and `ledc` take an ESP32-S31 (docs/ADDING_A_BOARD.md, "A board's own ESPHome").
+  min_version: 2026.9.1
+
+esp32:
+  variant: esp32s31
+  cpu_frequency: 320MHz
+  framework:
+    version: 6.1.0
+    advanced:
+      execute_from_psram: true
+    sdkconfig_options:
+      # As on the ESP32-S3 (hardware/esp32s3-rgb.yaml says why at length): the RGB panel driver's bookkeeping and its
+      # interrupt handlers stay in the memory inside the chip, so a flash write never makes them wait on PSRAM. Wi-Fi
+      # and the network stack keep ESP-IDF's defaults inside the chip for the same reason as there. The S3's 64-byte
+      # data cache line has no option of that name on this chip and is left out.
+      # Do NOT set CONFIG_LCD_RGB_RESTART_IN_VSYNC (hardware/esp32s3-rgb.yaml says why).
+      CONFIG_LCD_RGB_ISR_IRAM_SAFE: "y"
+
+psram:
+  mode: octal
+  # Guition's own firmware for the JC1060F570C runs its PSRAM at 200 MHz (CONFIG_SPIRAM_SPEED_200M), which also leaves
+  # the RGB panel's 34 MHz pixel clock its bandwidth.
+  speed: 200MHz

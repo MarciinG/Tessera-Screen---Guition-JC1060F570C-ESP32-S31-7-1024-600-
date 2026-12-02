@@ -116,8 +116,9 @@ class BoardChips(unittest.TestCase):
         # esp32_hosted) is not the chip the image is for.
         from core import BOARD_KEYS, SHAPES
         chips = {board: SHAPES[board].get('chip') for board in BOARD_KEYS}
-        self.assertTrue(set(chips.values()) <= {'ESP32', 'ESP32-S3', 'ESP32-P4'}, chips)
-        self.assertEqual((chips['cyd'], chips['guition'], chips['jc8012p4a1']), ('ESP32', 'ESP32-S3', 'ESP32-P4'))
+        self.assertTrue(set(chips.values()) <= {'ESP32', 'ESP32-S3', 'ESP32-P4', 'ESP32-S31'}, chips)
+        self.assertEqual((chips['cyd'], chips['guition'], chips['jc8012p4a1'], chips['jc1060f570c']),
+                         ('ESP32', 'ESP32-S3', 'ESP32-P4', 'ESP32-S31'))
 
 
 class DownloadJobs(unittest.IsolatedAsyncioTestCase):

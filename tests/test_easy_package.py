@@ -183,11 +183,18 @@ class BoardRules(unittest.TestCase):
     def test_every_rgb_panel_board_has_the_shared_esp32_s3_panel_settings(self):
         # packages/hardware/esp32s3-rgb.yaml (firmware 0.3.1): the panel's interrupt in IRAM, the 64-byte data cache line
         # and code run from PSRAM, or an RGB panel tears while flash is written.
+        # An ESP32-S31 (packages/hardware/esp32s31-rgb.yaml) has the same panel and keeps the same two settings; the
+        # 64-byte data cache line is an option of the ESP32-S3 alone.
         for board, text in self.TEXTS.items():
             if not self.RGB_PANEL.search(text):
                 continue
-            for needed in ('CONFIG_LCD_RGB_ISR_IRAM_SAFE: "y"', 'CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"', 'execute_from_psram: true'):
-                self.assertIn(needed, text, f'{board} has an RGB panel: include packages/hardware/esp32s3-rgb.yaml, which sets {needed}')
+            s31 = re.search(r'(?m)^\s+variant: esp32s31\b', text)
+            family = 'esp32s31-rgb.yaml' if s31 else 'esp32s3-rgb.yaml'
+            needed = ['CONFIG_LCD_RGB_ISR_IRAM_SAFE: "y"', 'execute_from_psram: true']
+            if not s31:
+                needed.append('CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"')
+            for setting in needed:
+                self.assertIn(setting, text, f'{board} has an RGB panel: include packages/hardware/{family}, which sets {setting}')
 
     def test_no_board_restarts_the_rgb_panel_in_vsync(self):
         # Only ever named in a comment (packages/hardware/esp32s3-rgb.yaml says why it stays off).

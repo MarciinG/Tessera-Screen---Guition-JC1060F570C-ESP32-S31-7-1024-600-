@@ -1,0 +1,135 @@
+# ESP Screens - Guition JC1060F570C (1024 x 600, 7 inch, sold as JC1060F570C_I_W_Y with or without its case),
+# EXPERIMENTAL.
+# ESP32-S31, 16 MB flash, octal PSRAM, an RGB panel, a GT911 touch panel, an ES8389 codec with two NS4150 amplifiers
+# and two microphones, a microSD slot and Fast Ethernet. Not the JC1060P470 (packages/boards/guition-jc1060p470.yaml):
+# that is an ESP32-P4 with a MIPI-DSI panel of the same size.
+# Hardware reference: Guition's own board description for ESP-IDF's board manager,
+# github.com/Guition-JC/Guition, components/board/guition_boards/jc1060f570c (board_devices.yaml for the panel, the
+# touch and the codec, board_peripherals.yaml for the buses and the backlight), and its factory demo
+# (example/FactoryDemo/JC1060F570-FactoryDemo). The comments in those two files still name an earlier board's nets in
+# places; the pins below are the values of their configuration, not of their comments.
+# Built and checked with ESPHome only; no physical acceptance yet: see docs/JC1060F570C.md.
+# The standard look at 170 dpi, the density of the 7-inch Waveshare 7B: 4 x 4 landscape, 2 x 7 portrait.
+#
+# A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
+# features it has; docs/PROFILES.md says how the files of a screen fit together.
+packages:
+  # The ESP32-S31, its PSRAM and the ESP-IDF it needs, for an RGB panel.
+  hardware: !include ../hardware/esp32s31-rgb.yaml
+  look: !include ../looks/standard.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+  # No standby key: the chip's boot strapping pins are lines of the panel's picture here (GPIO0 and GPIO1 carry red),
+  # and the ADC key ladder Guition's files mention has no pin of its own in their configuration (docs/JC1060F570C.md).
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "jc1060f570c"
+  DEVICE_NAME: "jc1060f570c-new"
+  DEVICE_FRIENDLY_NAME: "My Guition 7 S31"
+
+  # The glass: the panel's own pixels and its density, 1187 diagonal pixels over 7.0 inches.
+  PANEL_W: "1024"
+  PANEL_H: "600"
+  DISPLAY_DPI: "169.548"
+  # The tile grid: columns and rows of cells lying down, and standing up.
+  GRID_COLS: "4"
+  GRID_ROWS: "4"
+  GRID_COLS_PORTRAIT: "2"
+  GRID_ROWS_PORTRAIT: "7"
+  # More tiles and pages than the 64 and eight of a board without PSRAM (firmware 0.34.0+): the tile list, the cards and the
+  # extras live in PSRAM here, and the memory budget (tile_memory.h) says how many of them a layout really takes.
+  SCREEN_MAX_TILES: "128"
+  SCREEN_MAX_PAGES: "24"
+  SCREEN_MAX_BAR_ITEMS: "12"                   # a wider top bar where the glass has the width for it
+  # LVGL's draw buffer as a share of the screen, which ESPHome rounds to a whole fraction (docs/ADDING_A_BOARD.md, step
+  # 3). A quarter of 1024 x 600 is 307 KB, more than the chip holds inside, so it always lands in PSRAM and keeps the
+  # inside free for Wi-Fi, the API and the panel's bounce buffers, as on the Waveshare 7B.
+  LVGL_BUFFER_SIZE: "25%"
+  # The backlight's PWM: 20 kHz, as Guition's own firmware drives it (board_peripherals.yaml, ledc_backlight).
+  BACKLIGHT_FREQUENCY: "20000Hz"
+
+  # Set by hand when the home key came (firmware 0.2.100); the look would give 27, as on the 7-inch Waveshare
+  FONT_ICON_HOME_SIZE: "26"
+
+# ============================================================
+# No need to edit below this line.
+# ============================================================
+
+esp32:
+  flash_size: 16MB
+
+logger:
+  tx_buffer_size: 2048
+  # The one USB-C port is the chip's own USB (Guition's demo flashes and logs over /dev/ttyACM0), so the log goes out
+  # there.
+  hardware_uart: USB_SERIAL_JTAG
+
+# One bus for the GT911 (0x5D or 0x14) and the ES8389 codec (0x20), which no file here drives yet.
+i2c:
+  id: touch_bus
+  sda: GPIO2
+  scl: GPIO3
+  frequency: 400kHz
+  scan: true
+
+output:
+  # GPIO52 drives the backlight's LED driver; its level is a PWM.
+  - platform: ledc
+    pin: GPIO52
+    id: gpio_backlight_pwm
+    frequency: ${BACKLIGHT_FREQUENCY}
+    min_power: 0.01
+    zero_means_zero: true
+
+# The GT911 is polled: Guition's configuration wires neither its reset nor its interrupt line, so the chip may answer
+# on 0x5D or 0x14, and ESPHome's driver tries both. It reports pixels of the panel, 0 to 1023 by 0 to 599 (x_max 1024,
+# y_max 600 in Guition's lcd_touch); the range is stated so a chip that carries a generic resolution in its own
+# configuration still maps onto the glass (GitHub #78).
+touchscreen:
+  - platform: gt911
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    update_interval: 20ms
+    calibration:
+      x_min: 0
+      x_max: 1024
+      y_min: 0
+      y_max: 600
+
+# ESPHome has no model for this board, so the panel is ESPHome's RPI model, an RGB panel without an init sequence,
+# with Guition's pins and timings (board_devices.yaml, display_lcd): a 34 MHz pixel clock on its falling edge, sync
+# pulses of 24 and 1. Guition lists the sixteen data lines in the order of the bits of an RGB565 pixel, D0 to D15
+# (data_gpio_nums), blue in D0-D4, green in D5-D10 and red in D11-D15, and lets ESP-IDF swap the two bytes
+# (LCD_RGB_DATA_ENDIAN_BIG); ESPHome names the colours instead and swaps the bytes in the order of the pins, which
+# comes to the same lines. Should red and blue show swapped on the glass, swap the two lists here (Guition's own
+# configuration says BGR for the element order, which an RGB panel of ESP-IDF does not act on).
+display:
+  - platform: mipi_rgb
+    model: RPI
+    id: my_display
+    dimensions:
+      width: ${PANEL_W}
+      height: ${PANEL_H}
+    color_order: RGB
+    pclk_frequency: 34MHz
+    pclk_inverted: true
+    de_pin: GPIO43
+    pclk_pin: GPIO40
+    hsync_pin: GPIO44
+    vsync_pin: GPIO45
+    hsync_pulse_width: 24
+    hsync_back_porch: 160
+    hsync_front_porch: 136
+    vsync_pulse_width: 1
+    vsync_back_porch: 23
+    vsync_front_porch: 11
+    data_pins:
+      red: [GPIO4, GPIO5, GPIO0, GPIO1, GPIO6]
+      green: [GPIO7, GPIO35, GPIO48, GPIO49, GPIO50, GPIO51]
+      blue: [GPIO36, GPIO37, GPIO38, GPIO39, GPIO46]
+    update_interval: never
+    auto_clear_enabled: false

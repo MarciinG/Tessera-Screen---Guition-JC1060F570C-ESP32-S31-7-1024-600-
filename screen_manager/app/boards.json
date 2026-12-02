@@ -788,7 +788,7 @@
   "columns": 4,
   "dimmable": true,
   "dpi": 170,
-  "esphome": "2026.9.1",
+  "esphome": "2026.11.0",
   "features": [],
   "firmware": "0.71.0",
   "fonts": {
@@ -6219,7 +6219,7 @@
   "columns": 4,
   "dimmable": true,
   "dpi": 170,
-  "esphome": "2026.9.1",
+  "esphome": "2026.11.0",
   "features": [],
   "firmware": "0.71.0",
   "fonts": {
@@ -8493,7 +8493,7 @@
   "columns": 4,
   "dimmable": true,
   "dpi": 170,
-  "esphome": "2026.9.1",
+  "esphome": "2026.11.0",
   "features": [],
   "firmware": "0.71.0",
   "fonts": {

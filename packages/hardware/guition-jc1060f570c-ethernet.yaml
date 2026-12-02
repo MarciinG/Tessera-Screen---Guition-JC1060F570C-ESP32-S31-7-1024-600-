@@ -1,0 +1,26 @@
+# ESP Screens - the Fast Ethernet of the Guition JC1060F570C (packages/boards/guition-jc1060f570c.yaml), for its
+# board file to include.
+#
+# An IP101 on RMII, as Guition's factory demo starts it (main/Kconfig.projbuild there: RMII, the IP101,
+# the 50 MHz reference clock coming in on GPIO13, MDC GPIO53, MDIO GPIO10, the PHY's reset GPIO17, and ethernet_init's
+# PHY address 1). The data pads are the S31's RMII pads, which components/ethernet sets: ESPHome itself does not take an
+# RMII PHY on the ESP32-S31 yet (components/ethernet/README.md). With a cable the screen talks to Home Assistant over
+# Ethernet; without one it stays on Wi-Fi, which keeps its network from the screen's own YAML.
+esphome:
+  # This Ethernet comes from components/ethernet, ESPHome 2026.11's component with the ESP32-S31 RMII patch,
+  # which refuses another ESPHome (its README.md says why).
+  min_version: 2026.11.0
+
+ethernet:
+  type: IP101
+  mdc_pin: GPIO53
+  mdio_pin: GPIO10
+  clk:
+    mode: CLK_EXT_IN
+    pin: GPIO13
+  phy_addr: 1
+  power_pin: GPIO17
+
+# Two ways out, and the cable first: ESPHome asks both to be named when Ethernet and a Wi-Fi station run together.
+network:
+  priority: [ethernet, wifi]

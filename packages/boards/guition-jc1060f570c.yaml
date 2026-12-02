@@ -16,6 +16,8 @@
 packages:
   # The ESP32-S31, its PSRAM and the ESP-IDF it needs, for an RGB panel.
   hardware: !include ../hardware/esp32s31-rgb.yaml
+  # Its Fast Ethernet (an IP101 on RMII), through components/ethernet until ESPHome takes RMII on this chip.
+  ethernet: !include ../hardware/guition-jc1060f570c-ethernet.yaml
   look: !include ../looks/standard.yaml
   touch: !include ../features/capacitive-touch.yaml
   backlight: !include ../features/backlight.yaml

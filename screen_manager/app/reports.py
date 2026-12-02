@@ -214,7 +214,7 @@ class Decoder:
                         path = line.split('=', 1)[1].strip()
                         if path and Path(path).exists():
                             return path
-        family = 'riscv32' if chip in ('esp32p4', 'esp32c6', 'esp32c3', 'esp32h2') else 'xtensa'
+        family = 'riscv32' if chip in ('esp32p4', 'esp32c6', 'esp32c3', 'esp32h2', 'esp32s31') else 'xtensa'
         idf = os.environ.get('ESPHOME_ESP_IDF_PREFIX', str(self.data / 'idf'))
         for root in (idf, str(Path.home() / '.platformio' / 'packages')):
             found = sorted(glob.glob(f'{root}/**/bin/{family}-*-addr2line', recursive=True))

@@ -22,10 +22,10 @@ export function flashSupport(win: { isSecureContext?: boolean; navigator?: unkno
 // ESP-IDF's esp_chip_id_t, as an image header carries it, by the name esptool gives the chip (its CHIP_NAME).
 export const IMAGE_CHIP_IDS: Record<number, string> = {
   0: "ESP32", 2: "ESP32-S2", 5: "ESP32-C3", 9: "ESP32-S3", 12: "ESP32-C2", 13: "ESP32-C6", 16: "ESP32-H2",
-  18: "ESP32-P4", 20: "ESP32-C61", 23: "ESP32-C5",
+  18: "ESP32-P4", 20: "ESP32-C61", 23: "ESP32-C5", 32: "ESP32-S31",
 };
 // Where the bootloader sits in a factory image, which starts at flash address 0: 0x1000 on the ESP32 and S2, 0x2000
-// on the P4 and C5, 0 on the others. What comes before it is erased flash (0xFF).
+// on the P4, C5 and S31, 0 on the others. What comes before it is erased flash (0xFF).
 const BOOTLOADER_OFFSETS = [0x0, 0x1000, 0x2000];
 const IMAGE_MAGIC = 0xe9;
 

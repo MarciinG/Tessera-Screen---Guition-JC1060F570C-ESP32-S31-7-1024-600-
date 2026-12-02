@@ -180,6 +180,9 @@ class P4Build(unittest.TestCase):
         self.assertEqual(engine_build.picture_engine('esp32s3', False, True), 'software')
         # A paper glass streams nothing and decodes no JPEG, on any chip.
         self.assertEqual(engine_build.picture_engine('esp32s3', True, True, paper=True), 'software')
+        # The ESP32-S31 (the Guition JC1060F570C) shows stills as BMP rows until its own engine and glass are rows of
+        # engine_build.ENGINES (docs/JC1060F570C.md).
+        self.assertEqual(engine_build.picture_engine('esp32s31', True, True), 'software')
         self.assertEqual(engine_build.picture_engine('esp32p4', True, True, paper=True), 'software')
         for variant in ('esp32', 'esp32c3', 'host'):
             self.assertEqual(engine_build.picture_engine(variant, True, True), 'software')

@@ -1,0 +1,27 @@
+# ESP Screens - the ES8389, one codec for the speaker and the microphones (a part: docs/PROFILES.md, "Parts"), through
+# components/es8389 until ESPHome has a driver of its own. Its DAC drives the speaker's amplifiers and its ADC takes two
+# analogue microphones, on one I2S bus without MCLK: the codec clocks itself from BCLK, so the bus runs 16-bit I2S at
+# one rate for both ways (AUDIO_SAMPLE_RATE, which the codec is set to at start). ESPHome's microphone and speaker take
+# that bus in turns (features/audio-half-duplex.yaml).
+#
+# The board declares the I2C bus (AUDIO_I2C) and the bus's pins (AUDIO_BCLK_PIN, AUDIO_LRCLK_PIN, AUDIO_DOUT_PIN,
+# AUDIO_DIN_PIN). The DAC maps ESPHome's volume from 0 (-95.5 dB) to 255 (+32 dB), half a decibel a step, as the ES8311.
+substitutions:
+  AUDIO_DAC_ADDRESS: "0x20"
+  AUDIO_DAC_DB_AT_0: "-95.5"
+  AUDIO_DAC_DB_AT_1: "32"
+  # The microphones' analogue gain (PGA), in the codec's steps of 3 dB from 0 to 36.5 dB.
+  AUDIO_MIC_GAIN: "24.5dB"
+
+i2s_audio:
+  - id: ts_speaker_bus
+    i2s_lrclk_pin: ${AUDIO_LRCLK_PIN}
+    i2s_bclk_pin: ${AUDIO_BCLK_PIN}
+
+audio_dac:
+  - platform: es8389
+    id: ts_audio_dac
+    i2c_id: ${AUDIO_I2C}
+    address: ${AUDIO_DAC_ADDRESS}
+    sample_rate: ${AUDIO_SAMPLE_RATE}
+    mic_gain: ${AUDIO_MIC_GAIN}

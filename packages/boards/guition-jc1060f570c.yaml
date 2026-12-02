@@ -23,6 +23,12 @@ packages:
   backlight: !include ../features/backlight.yaml
   camera: !include ../features/camera.yaml
   self_test: !include ../features/self-test.yaml
+  # The speakers and the microphones as the screen's audio (features/audio.yaml): one ES8389 for both, on one I2S bus
+  # they take in turns, and the speakers' amplifiers following the sound. Their wiring below.
+  audio: !include ../features/audio.yaml
+  audio_half_duplex: !include ../features/audio-half-duplex.yaml
+  codec: !include ../hardware/parts/es8389.yaml
+  amplifier: !include ../hardware/parts/amplifier.yaml
   # No standby key: the chip's boot strapping pins are lines of the panel's picture here (GPIO0 and GPIO1 carry red),
   # and the ADC key ladder Guition's files mention has no pin of its own in their configuration (docs/JC1060F570C.md).
 
@@ -53,6 +59,21 @@ substitutions:
   # The backlight's PWM: 20 kHz, as Guition's own firmware drives it (board_peripherals.yaml, ledc_backlight).
   BACKLIGHT_FREQUENCY: "20000Hz"
 
+  # The audio, as Guition's own files wire it (board_peripherals.yaml, board_devices.yaml): an ES8389 at 0x20 on the
+  # touch panel's I2C bus, I2S without MCLK on BCLK GPIO54, LRCK GPIO47, DOUT GPIO56 and DIN GPIO16, and the enable of
+  # the two NS4150 amplifiers on GPIO42, high for on (gpio_pa_control; its comment names an earlier board's pin). The two
+  # microphones are differential on MIC1 and MIC2, the ADC's left and right; the voice is MIC1, the left. Speaker and
+  # microphone share the bus, so both run at 16 kHz, the rate the codec is set to.
+  AUDIO_I2C: touch_bus
+  AUDIO_BCLK_PIN: GPIO54
+  AUDIO_LRCLK_PIN: GPIO47
+  AUDIO_DOUT_PIN: GPIO56
+  AUDIO_DIN_PIN: GPIO16
+  AUDIO_AMPLIFIER_PIN: GPIO42
+  AUDIO_SAMPLE_RATE: "16000"
+  AUDIO_HALF_DUPLEX: "true"
+  AUDIO_MIC_BUS: ts_speaker_bus
+
   # Set by hand when the home key came (firmware 0.2.100); the look would give 27, as on the 7-inch Waveshare
   FONT_ICON_HOME_SIZE: "26"
 
@@ -69,7 +90,7 @@ logger:
   # there.
   hardware_uart: USB_SERIAL_JTAG
 
-# One bus for the GT911 (0x5D or 0x14) and the ES8389 codec (0x20), which no file here drives yet.
+# One bus for the GT911 (0x5D or 0x14) and the ES8389 codec (0x20).
 i2c:
   id: touch_bus
   sda: GPIO2

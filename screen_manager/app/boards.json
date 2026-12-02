@@ -755,6 +755,28 @@
   "width": 480
  },
  "checkout/jc1060f570c.yaml": {
+  "added_icons": {
+   "materialdesign_icons": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ],
+   "materialdesign_icons_mini": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ]
+  },
   "alert": {
    "line": 25,
    "title_line": 32
@@ -780,7 +802,13 @@
    "name": "Guition",
    "order": 34,
    "recommended": false,
-   "settings": [],
+   "settings": [
+    "media_player",
+    "microphone",
+    "call_ringtone",
+    "do_not_disturb",
+    "call_voice_switching"
+   ],
    "status": "experimental",
    "touch": "GT911"
   },
@@ -789,7 +817,11 @@
   "dimmable": true,
   "dpi": 170,
   "esphome": "2026.11.0",
-  "features": [],
+  "features": [
+   "speaker",
+   "microphone",
+   "media_player"
+  ],
   "firmware": "0.71.0",
   "fonts": {
    "headline": 27,
@@ -6186,6 +6218,28 @@
   "width": 480
  },
  "jc1060f570c": {
+  "added_icons": {
+   "materialdesign_icons": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ],
+   "materialdesign_icons_mini": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ]
+  },
   "alert": {
    "line": 25,
    "title_line": 32
@@ -6211,7 +6265,13 @@
    "name": "Guition",
    "order": 34,
    "recommended": false,
-   "settings": [],
+   "settings": [
+    "media_player",
+    "microphone",
+    "call_ringtone",
+    "do_not_disturb",
+    "call_voice_switching"
+   ],
    "status": "experimental",
    "touch": "GT911"
   },
@@ -6220,7 +6280,11 @@
   "dimmable": true,
   "dpi": 170,
   "esphome": "2026.11.0",
-  "features": [],
+  "features": [
+   "speaker",
+   "microphone",
+   "media_player"
+  ],
   "firmware": "0.71.0",
   "fonts": {
    "headline": 27,
@@ -8460,6 +8524,28 @@
   "width": 480
  },
  "packages/jc1060f570c.yaml": {
+  "added_icons": {
+   "materialdesign_icons": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ],
+   "materialdesign_icons_mini": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ]
+  },
   "alert": {
    "line": 25,
    "title_line": 32
@@ -8485,7 +8571,13 @@
    "name": "Guition",
    "order": 34,
    "recommended": false,
-   "settings": [],
+   "settings": [
+    "media_player",
+    "microphone",
+    "call_ringtone",
+    "do_not_disturb",
+    "call_voice_switching"
+   ],
    "status": "experimental",
    "touch": "GT911"
   },
@@ -8494,7 +8586,11 @@
   "dimmable": true,
   "dpi": 170,
   "esphome": "2026.11.0",
-  "features": [],
+  "features": [
+   "speaker",
+   "microphone",
+   "media_player"
+  ],
   "firmware": "0.71.0",
   "fonts": {
    "headline": 27,

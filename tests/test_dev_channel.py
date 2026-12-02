@@ -62,11 +62,11 @@ class Channel(unittest.TestCase):
 
     def test_the_slug_says_which_url_the_app_came_from(self):
         # The Supervisor's hash (supervisor/store/utils.py): the first eight of sha1 of the URL as added, lower case.
-        url = 'https://github.com/MaxGramser/homeassistant_espscreen'
-        self.assertEqual(hashlib.sha1(url.lower().encode()).hexdigest()[:8], 'ec8ae0ed')
-        self.assertEqual(hashlib.sha1((url + '#dev').lower().encode()).hexdigest()[:8], 'fa6a7b50')
-        self.assertEqual(channel_of('ec8ae0ed_esp_screen_manager'), 'main')
-        self.assertEqual(channel_of('fa6a7b50_esp_screen_manager'), 'dev')
+        url = 'https://github.com/MarciinG/Tessera-Screen---Guition-JC1060F570C-ESP32-S31-7-1024-600-'
+        self.assertEqual(hashlib.sha1(url.lower().encode()).hexdigest()[:8], '8860855f')
+        self.assertEqual(hashlib.sha1((url + '#dev').lower().encode()).hexdigest()[:8], '428f807c')
+        self.assertEqual(channel_of('8860855f_esp_screen_manager'), 'main')
+        self.assertEqual(channel_of('428f807c_esp_screen_manager'), 'dev')
         for slug in ('local_esp_screen_manager', '1234abcd_esp_screen_manager', 'esp_screen_manager', '', None):
             with self.subTest(slug):
                 self.assertIsNone(channel_of(slug))
@@ -79,7 +79,7 @@ class Channel(unittest.TestCase):
             with self.subTest(value):
                 self.assertIsNone(core.start_channel(None, {'SCREEN_CHANNEL': value}))
         self.assertIsNone(core.start_channel(None, {}))
-        self.assertEqual(core.start_channel('fa6a7b50_esp_screen_manager', {'SCREEN_CHANNEL': 'main'}), 'dev')
+        self.assertEqual(core.start_channel('428f807c_esp_screen_manager', {'SCREEN_CHANNEL': 'main'}), 'dev')
         self.assertIsNone(core.start_channel('local_esp_screen_manager', {'SCREEN_CHANNEL': 'dev'}))
         # The image of a push to dev is built with CHANNEL=dev and keeps it; every other build leaves it empty.
         workflow = yaml.safe_load((ROOT / '.github/workflows/docker.yml').read_text())

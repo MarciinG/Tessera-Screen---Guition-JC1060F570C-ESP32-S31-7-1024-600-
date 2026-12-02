@@ -1,3 +1,10 @@
+> [!NOTE]
+> **This is a fork of [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) with support for the Guition
+> JC1060F570C (ESP32-S31, 7 inch, 1024 x 600).** Until the board is in Tessera itself, install the app from this
+> repository: in Home Assistant, Settings, Apps (Add-ons), App store, the menu at the top right, Repositories, add
+> `https://github.com/MarciinG/Tessera-Screen---Guition-JC1060F570C-ESP32-S31-7-1024-600-`, then install Tessera Screen
+> Manager from it. Its screens build their firmware from this repository. See [docs/JC1060F570C.md](docs/JC1060F570C.md).
+
 > [!IMPORTANT]
 > # LOOKING FOR FUNDING
 >

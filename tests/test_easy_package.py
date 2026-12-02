@@ -46,10 +46,10 @@ class PackageTests(unittest.TestCase):
             package = (ROOT / 'packages' / f'{board}.yaml').read_text()
             self.assertNotIn('!secret', package)
             self.assertNotIn('type: local', package)
-            self.assertIn('url: https://github.com/MaxGramser/homeassistant_espscreen.git', package)
+            self.assertIn('url: https://github.com/MarciinG/Tessera-Screen---Guition-JC1060F570C-ESP32-S31-7-1024-600-.git', package)
             # From main, unless the screen's own YAML names another branch (GITHUB_REF, the app's dev channel).
             self.assertIn('GITHUB_REF: "main"', package)
-            self.assertIn('FONT_DIR: "https://raw.githubusercontent.com/MaxGramser/homeassistant_espscreen/${GITHUB_REF}/fonts"', package)
+            self.assertIn('FONT_DIR: "https://raw.githubusercontent.com/MarciinG/Tessera-Screen---Guition-JC1060F570C-ESP32-S31-7-1024-600-/${GITHUB_REF}/fonts"', package)
             # A checkout entry takes the fonts from the checkout's own fonts/.
             self.assertIn('FONT_DIR: "../fonts"', (ROOT / BOARDS[board]).read_text())
         # Every font a package names comes from that place, so a published screen and a checkout build the same letters.

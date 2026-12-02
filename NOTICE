@@ -29,6 +29,10 @@ ESPHome components (https://github.com/esphome/esphome)
   the changes. components/gsl3680_v3/gsl_point_id.cpp is Copyright 2010-2016 Silead Inc., GPLv2 or later, used here
   under version 3.
 
+Espressif esp_codec_dev (https://github.com/espressif/esp-adf)
+  components/es8389 carries the register sequences of Espressif's ES8389 driver, Copyright 2025 Espressif Systems
+  (Shanghai) CO LTD, under the Apache License 2.0 (components/es8389/LICENSE). Its README describes the port.
+
 GSL3680 touch firmware (components/gsl3680_v3/gsl3680_firmware.h)
   A data table loaded into the touch controller of the Guition JC8012P4A1 V3, from Silead via the same ESPHome fork.
   It is not part of this project's own work and is not covered by its licence; it is passed on as it is distributed

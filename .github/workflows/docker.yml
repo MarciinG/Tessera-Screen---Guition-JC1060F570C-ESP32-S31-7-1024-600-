@@ -31,6 +31,9 @@ env:
 jobs:
   image:
     name: image
+    # Only Tessera's own repository publishes the image. This fork's add-on is built by Home Assistant itself, and its
+    # repository's name (ending in "-") is not a valid image name.
+    if: github.repository == 'MaxGramser/homeassistant_espscreen'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

@@ -19,7 +19,8 @@ tiles in an editor in Home Assistant, and the screen shows them and controls you
 | Display | 7 inch, 1024 x 600 RGB panel, about 170 dpi |
 | Touch | GT911, capacitive |
 | Network | Wi-Fi and Fast Ethernet (IP101 PHY on RMII) |
-| Other | ES8389 codec, two speakers, two microphones, microSD slot (not used by Tessera yet) |
+| Audio | ES8389 codec, two speakers (NS4150 amplifiers), two microphones |
+| Other | microSD slot (not used by Tessera yet) |
 | USB | one USB-C port, the chip's own USB (flashing and logs) |
 
 Tessera lays it out like the other 7-inch screens: a 4 x 4 grid lying down and 2 x 7 standing up.
@@ -34,6 +35,9 @@ Not to be confused with the **JC1060P470**, an ESP32-P4 screen of the same size,
   ESPHome's `ethernet` component in [components/ethernet](components/ethernet/README.md). It is used only by this
   board. When ESPHome supports it natively, the copy goes away. A request to ESPHome is drafted in
   [docs/research/esphome-issue-s31-rmii.md](docs/research/esphome-issue-s31-rmii.md).
+- **Audio.** ESPHome has no driver for the board's ES8389 codec, so this repository has one,
+  [components/es8389](components/es8389/README.md), built from Espressif's own driver. The speakers and microphones
+  work as on Tessera's other boards with sound: media player, announcements, voice assistant, calls.
 - **The ESP32-S31 in the app.** The add-on, the web flasher and the troubleshooting reports know the chip.
 - **The addresses.** The add-on and the screens fetch their packages, fonts and firmware from this repository instead
   of the original, so a screen installed from here builds with this board in it.
@@ -73,8 +77,7 @@ falls back to Wi-Fi. The configuration is in `packages/hardware/guition-jc1060f5
 
 ## Not done yet
 
-- A test on a real screen (display, touch, colours, backlight, Ethernet).
-- Audio: the ES8389 codec, the speakers and the microphones are not driven yet.
+- A test on a real screen (display, touch, colours, backlight, Ethernet, sound and microphones).
 - The microSD slot.
 - A standby key: the board's boot pins are lines of the panel, so there is none.
 
@@ -83,6 +86,7 @@ falls back to Wi-Fi. The configuration is in `packages/hardware/guition-jc1060f5
 - [docs/JC1060F570C.md](docs/JC1060F570C.md): this board in detail, flashing, Ethernet and the test checklist.
 - [components/ethernet/README.md](components/ethernet/README.md): what the Ethernet patch changes and how to keep it
   up to date.
+- [components/es8389/README.md](components/es8389/README.md): the audio codec's driver.
 - Tessera's own documentation for everything else: [docs/README.md](docs/README.md) and
   [README_EXTENDED.md](README_EXTENDED.md). Those files describe Tessera as a whole and list all of its screens.
 
@@ -90,8 +94,11 @@ falls back to Wi-Fi. The configuration is in `packages/hardware/guition-jc1060f5
 
 Tessera is made by its original author and contributors, at
 [github.com/MaxGramser/homeassistant_espscreen](https://github.com/MaxGramser/homeassistant_espscreen). This fork
-only adds the board above; if it works well, the goal is to offer it back to Tessera. If Tessera is useful to you,
+only adds the board above; the goal is to offer it back to Tessera
+([docs/research/upstream-pull-request.md](docs/research/upstream-pull-request.md) says how). If Tessera is useful to you,
 please support its author through the links in the original repository.
 
 The license is the same as Tessera's, see [LICENSE](LICENSE). The Ethernet component is based on ESPHome and keeps
-its license, see [components/ethernet/LICENSE](components/ethernet/LICENSE) and [NOTICE](NOTICE).
+its license, see [components/ethernet/LICENSE](components/ethernet/LICENSE). The ES8389 driver carries Espressif's
+register sequences under the Apache License 2.0, see [components/es8389/LICENSE](components/es8389/LICENSE). Both
+are listed in [NOTICE](NOTICE).

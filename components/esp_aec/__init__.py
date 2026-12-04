@@ -91,6 +91,10 @@ async def to_code(config):
     # The initial-silence workaround was validated with this DSP version.
     # Recheck it against the original wrapper before updating the pin.
     add_idf_component(name="espressif/esp-sr", ref="2.5.5")
+    # esp-sr 2.5.5 includes esp-dl's cmake/compile_register.cmake, which esp-dl 3.3.16 (2026-12-04) no longer has:
+    # every build then stops in CMake ("Unknown CMake command esp_dl_compile_add_yml"). Hold esp-dl at the last release
+    # that has it until esp-sr follows.
+    add_idf_component(name="espressif/esp-dl", ref="3.3.15")
 
 
 @automation.register_action(
